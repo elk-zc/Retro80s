@@ -1,0 +1,330 @@
+/* ============================================
+   TOKENS
+   ============================================ */
+:root {
+  --night-indigo: #151233;
+  --dusk-violet: #4a2f5c;
+  --horizon-coral: #e8825c;
+  --window-amber: #ffb877;
+  --neon-magenta: #ff2d95;
+  --void-black: #0a0812;
+  --paper: #f1ecf5;
+
+  --font-signature: 'Monoton', cursive;
+  --font-display: 'Michroma', sans-serif;
+  --font-body: 'Sora', sans-serif;
+  --font-mono: 'Space Mono', monospace;
+
+  --panel-width: 68px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+}
+
+body {
+  background: var(--void-black);
+  color: var(--paper);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============================================
+   STRUCTURE GÉNÉRALE DES ÉTAGES
+   ============================================ */
+main#building {
+  padding-left: var(--panel-width);
+}
+
+.floor {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.floor-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.floor-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  will-change: transform;
+}
+
+.floor-bg-gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 8, 18, 0.55) 0%,
+    rgba(21, 18, 51, 0.25) 45%,
+    rgba(10, 8, 18, 0.9) 100%
+  );
+}
+
+/* étoiles scintillantes en haut du toit */
+.stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: var(--paper);
+  border-radius: 50%;
+  opacity: 0.6;
+  animation: twinkle 3.5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.9; }
+}
+
+/* ============================================
+   CONTENU DE CHAQUE ÉTAGE
+   ============================================ */
+.floor-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0 24px;
+  max-width: 720px;
+}
+
+.floor-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  color: var(--window-amber);
+  margin-bottom: 24px;
+  opacity: 0.85;
+}
+
+.floor-signature {
+  font-family: var(--font-signature);
+  font-size: clamp(2.8rem, 9vw, 6rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--neon-magenta);
+  text-shadow:
+    0 0 8px rgba(255, 45, 149, 0.85),
+    0 0 24px rgba(255, 45, 149, 0.55),
+    0 0 60px rgba(255, 45, 149, 0.35);
+  line-height: 1.1;
+  margin-bottom: 28px;
+}
+
+.floor-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  letter-spacing: 0.08em;
+  color: var(--paper);
+  margin-bottom: 20px;
+}
+
+.floor-tagline {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: clamp(0.95rem, 1.6vw, 1.15rem);
+  line-height: 1.7;
+  color: rgba(241, 236, 245, 0.8);
+}
+
+/* ============================================
+   SCROLL CUE
+   ============================================ */
+.scroll-cue {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  background: none;
+  border: none;
+  color: var(--window-amber);
+  font-family: var(--font-mono);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.2em;
+  font-size: 0.7rem;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.scroll-cue:hover,
+.scroll-cue:focus-visible {
+  opacity: 1;
+}
+
+.scroll-cue:focus-visible {
+  outline: 2px solid var(--window-amber);
+  outline-offset: 6px;
+}
+
+.scroll-cue-arrow {
+  font-size: 1.2rem;
+  animation: bob 2s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
+}
+
+/* ============================================
+   LOFT (placeholder de section suivante)
+   ============================================ */
+.floor--loft .floor-bg--loft {
+  background: linear-gradient(
+    to bottom,
+    var(--night-indigo) 0%,
+    var(--dusk-violet) 60%,
+    var(--void-black) 100%
+  );
+}
+
+.floor-bg-gradient--loft {
+  background: radial-gradient(
+    circle at 50% 30%,
+    rgba(255, 184, 119, 0.08),
+    transparent 60%
+  );
+}
+
+/* ============================================
+   PANNEAU D'ASCENSEUR — élément signature
+   ============================================ */
+.elevator-panel {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: var(--panel-width);
+  height: 100vh;
+  z-index: 10;
+  background: linear-gradient(180deg, #0d0a17 0%, #17122b 100%);
+  border-right: 1px solid rgba(255, 184, 119, 0.15);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+}
+
+.elevator-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 184, 119, 0.15);
+  width: 100%;
+}
+
+.elevator-display-label {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  color: rgba(241, 236, 245, 0.4);
+  margin-bottom: 6px;
+}
+
+.elevator-display-number {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--neon-magenta);
+  text-shadow: 0 0 10px rgba(255, 45, 149, 0.8);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+.elevator-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.elevator-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 184, 119, 0.35);
+  background: transparent;
+  color: rgba(241, 236, 245, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.elevator-btn:hover,
+.elevator-btn:focus-visible {
+  border-color: var(--window-amber);
+  color: var(--window-amber);
+  outline: none;
+}
+
+.elevator-btn.is-active {
+  border-color: var(--neon-magenta);
+  color: var(--neon-magenta);
+  background: rgba(255, 45, 149, 0.12);
+  box-shadow: 0 0 12px rgba(255, 45, 149, 0.5);
+}
+
+.elevator-btn.is-locked {
+  color: rgba(241, 236, 245, 0.2);
+  border-color: rgba(241, 236, 245, 0.12);
+  cursor: not-allowed;
+}
+
+.elevator-btn.is-locked:hover {
+  border-color: rgba(241, 236, 245, 0.12);
+  color: rgba(241, 236, 245, 0.2);
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 640px) {
+  :root { --panel-width: 48px; }
+
+  .elevator-display-number { font-size: 1rem; }
+  .elevator-btn { width: 26px; height: 26px; font-size: 0.65rem; }
+  .elevator-buttons { gap: 10px; }
+
+  .floor-content { padding: 0 16px; }
+}

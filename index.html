@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Immeuble</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Monoton&family=Michroma&family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Panneau d'ascenseur : élément signature, fixe, navigation par étage -->
+<aside class="elevator-panel" id="elevatorPanel" aria-label="Navigation entre les étages">
+  <div class="elevator-display">
+    <span class="elevator-display-label">ÉTAGE</span>
+    <span class="elevator-display-number" id="floorNumber">T</span>
+  </div>
+  <div class="elevator-buttons" id="elevatorButtons">
+    <!-- généré en JS -->
+  </div>
+</aside>
+
+<main id="building">
+
+  <!-- ============ TOIT ============ -->
+  <section class="floor" id="floor-toit" data-floor-index="0" data-floor-label="T">
+    <div class="floor-bg">
+      <img src="assets/ciel.png" alt="" class="floor-bg-image" id="roofImage">
+      <div class="floor-bg-gradient"></div>
+      <div class="stars" id="stars"></div>
+    </div>
+
+    <div class="floor-content">
+      <p class="floor-eyebrow">— DERNIER NIVEAU —</p>
+      <h1 class="floor-signature">L'IMMEUBLE</h1>
+      <p class="floor-tagline">Chaque étage garde un secret.<br>Tu ne les trouveras pas tous ici.</p>
+    </div>
+
+    <button class="scroll-cue" id="scrollCue" aria-label="Descendre au loft">
+      <span class="scroll-cue-text">DESCENDRE</span>
+      <span class="scroll-cue-arrow">↓</span>
+    </button>
+  </section>
+
+  <!-- ============ LOFT (ébauche, section suivante) ============ -->
+  <section class="floor floor--loft" id="floor-loft" data-floor-index="1" data-floor-label="6">
+    <div class="floor-bg floor-bg--loft">
+      <div class="floor-bg-gradient floor-bg-gradient--loft"></div>
+    </div>
+    <div class="floor-content">
+      <p class="floor-eyebrow">— NIVEAU 6 —</p>
+      <h2 class="floor-title">LE LOFT</h2>
+      <p class="floor-tagline">En construction.</p>
+    </div>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
